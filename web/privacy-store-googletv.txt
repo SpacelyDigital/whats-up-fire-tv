@@ -1,6 +1,6 @@
 ## Privacy Policy
 
-Version 5 · Effective [date] · Last updated [date]
+Version 5 · Effective December 9, 2026 · Last updated December 9, 2026
 
 This is a free app for Google TV and other Android TV devices that shows the aircraft over your home. This policy explains what the app does with information about you. It is the whole policy; there are no hidden parts.
 
@@ -22,7 +22,7 @@ This is a free app for Google TV and other Android TV devices that shows the air
 
 ## Who we are
 
-Spacely Digital LLC, a small company in Ohio, USA ("we", "us"), makes this app and is responsible for this policy. Contact: spacelydigital@gmail.com
+Spacely Digital LLC ("we", "us") makes this app and is responsible for this policy. Contact: spacelydigital@gmail.com
 
 ## What the app uses, and why
 
@@ -294,6 +294,6 @@ When we change this policy, we update the version and dates at the top, and earl
 
 ## Contact
 
-Spacely Digital LLC, Ohio, USA · spacelydigital@gmail.com · This policy: https://spacelydigital.github.io/Whats-Up/privacy/google-tv/
+Spacely Digital LLC · spacelydigital@gmail.com · This policy: https://spacelydigital.github.io/Whats-Up/privacy/google-tv/
 
 The site that hosts this policy may keep standard visit logs, like any website. We add no analytics to it.

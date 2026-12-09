@@ -15,7 +15,7 @@ export const VERSION=5;
 export const POLICY_URL='https://spacelydigital.github.io/Whats-Up/privacy/google-tv/';
 // The day the Google TV page goes live, written as 'November 16, 2026'. Until it is set the dates
 // read "[date]": fine for testing, and the store package check refuses it.
-export const PUBLISHED=null;
+export const PUBLISHED='December 9, 2026';
 if(PUBLISHED!==null&&!/^(January|February|March|April|May|June|July|August|September|October|November|December) [1-9]\d?, 20\d\d$/.test(PUBLISHED))
   throw new Error(`PUBLISHED: write the date as "November 16, 2026", not ${PUBLISHED}`);
 
@@ -35,9 +35,14 @@ export const CHANGES=[
    'On Google TV: Settings › Apps › See all apps, then pick this app and choose Uninstall.'],
   ['and Amazon as described above.','and Google as described above.'],
   ['This policy: https://spacelydigital.github.io/Whats-Up/privacy/\n',`This policy: ${POLICY_URL}\n`],
+  // No Ohio on public pages (the owner's rule for Spacely Digital, 2026-12-09), so this edition names
+  // the company without it. The Fire TV text keeps its wording until its own next version.
+  ['Spacely Digital LLC, a small company in Ohio, USA ("we", "us"), makes this app',
+   'Spacely Digital LLC ("we", "us") makes this app'],
+  ['Spacely Digital LLC, Ohio, USA · ','Spacely Digital LLC · '],
 ];
-// Words that must not be left over from the Fire TV text.
-export const LEFTOVERS=/Fire TV|Fire OS|Amazon|Appstore|\bVega\b/i;
+// Words that must not be left over from the Fire TV text (and Ohio, see above).
+export const LEFTOVERS=/Fire TV|Fire OS|Amazon|Appstore|\bVega\b|\bOhio\b/i;
 
 export function googleTvPolicy(fireTv){
   let out=fireTv;

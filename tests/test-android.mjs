@@ -104,10 +104,11 @@ test(`Google TV policy: made from the Fire TV policy by scripts/build-privacy-go
   assert.doesNotMatch(google,LEFTOVERS);
   assert.ok(google.includes(`This policy: ${POLICY_URL}\n`));
   assert.match(google,/^## Google$/m);
-  // Everything else word for word: the same data, services, rights and contact.
+  // Everything else word for word: the same data, services, rights and contact (lines 25 and 297 also
+  // name the company without "Ohio, USA").
   const a=fire.split('\n'),b=google.split('\n');
   assert.equal(a.length,b.length);
-  assert.deepEqual(a.map((l,i)=>l===b[i]?null:i+1).filter(Boolean),[3,5,29,45,171,173,199,269,297]);
+  assert.deepEqual(a.map((l,i)=>l===b[i]?null:i+1).filter(Boolean),[3,5,25,29,45,171,173,199,269,297]);
   // A change to the Fire TV text where an edition change applies stops the script instead of slipping through.
   assert.throws(()=>googleTvPolicy(fire.replace('On Fire TV: Settings','On a Fire TV: Settings')),/expected 1 match, found 0/);
   // Its only placeholders are the two dates of its top line, which PUBLISHED fills on the day the page goes live.
