@@ -37,8 +37,8 @@ android {
         applicationId = "com.spacelydigital.whatsup"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     signingConfigs {
@@ -58,8 +58,8 @@ android {
         // Google Play.
         create("store") {
             dimension = "edition"
-            versionCode = 1
-            versionName = "1.0.0"
+            versionCode = 2
+            versionName = "1.0.1"
             buildConfigField("String", "USER_AGENT", "\"${userAgent("1.0")}\"")
             buildConfigField("boolean", "WEB_DEBUG", "false")
             signingConfig = signingConfigs.findByName("upload")
@@ -68,8 +68,8 @@ android {
         create("personal") {
             dimension = "edition"
             applicationIdSuffix = ".personal"
-            versionCode = 5
-            versionName = "0.1.4"
+            versionCode = 6
+            versionName = "0.1.5"
             buildConfigField("String", "USER_AGENT", "\"${userAgent("0.1")}\"")
             buildConfigField("boolean", "WEB_DEBUG", "true")
             signingConfig = signingConfigs.findByName("personal") ?: signingConfigs.getByName("debug")
