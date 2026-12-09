@@ -480,6 +480,28 @@ test('styles: every endless animation, in every layout sheet and the app\'s own,
   }
   assert.ok(endless>=20,`${endless} endless animations found`);
 });
+test('Atlas ring: the featured plane\'s ring beats three times when a plane takes it over, then holds still. An endless pulse repaints the map every frame: 30.9% of a TCL Google TV core in the app and 10.8% in the renderer, against 1.6% and 2.6% for the same ring held still (stepped, 5.4%; on its own layer, 29%; measured 2026-12-09)',async()=>{
+  const {beatAge}=await import('../web/kit.mjs');
+  const st={key:'',since:0};
+  assert.equal(beatAge(st,'a1',1000),0,'a plane that takes the ring starts on the first beat');
+  assert.equal(beatAge(st,'a1',3500),2500,'and carries on from one tick to the next');
+  assert.equal(beatAge(st,'b2',4000),0,'another plane starts over');
+  assert.equal(beatAge(st,'',5000),0,'a tick without the ring');
+  assert.equal(beatAge(st,'b2',6000),0,'so the ring that comes back starts over');
+  assert.equal(beatAge(st,'b2',5000),0,'a clock set back gives no negative age');
+  const css=layoutCss('atlas'),src=readFileSync(new URL('../web/layouts/atlas.mjs',import.meta.url),'utf8');
+  const [name,dur,,count]=prop(block(css,'.L-atlas .at-target'),'animation').split(/\s+/);
+  assert.equal(name,'at-pulse');
+  assert.equal(prop(block(css,'.L-atlas .at-target.still'),'animation'),'none','held still after its beats');
+  const beat=Number(/RING_BEAT_MS=(\d+)/.exec(src)?.[1]),beats=Number(/RING_BEATS=(\d+)/.exec(src)?.[1]);
+  assert.equal(parseFloat(dur)*1000,beat,'one beat in the stylesheet is RING_BEAT_MS');
+  assert.equal(Number(count),beats,'the stylesheet beats RING_BEATS times, not endlessly');
+  assert.match(src,/beating=age<RING_BEAT_MS\*RING_BEATS/,'the beats end where the stylesheet\'s do');
+  assert.match(src,/class:beating\?'at-target':'at-target still'/,'then the ring is drawn still');
+  assert.match(src,/animation-delay:\$\{-Math\.round\(age\)\}ms/,'a ring drawn afresh carries its beat on');
+  assert.match(src,/if\(!ringed\)beatAge\(ring,'',now\);/,'a tick without the ring starts the next one over');
+  for(const id of ['atlas-dark','atlas-satellite'])assert.ok(!/at-target[^{]*\{[^}]*animation/.test(layoutCss(id)),`${id} doesn't bring an endless pulse back`);
+});
 test('styles: Cockpit\'s master warning keeps its WARNING word readable in both states of a true two-state blink (red on red hid it a quarter of each cycle); the dark word is the template\'s',async()=>{
   const css=layoutCss('cockpit'),map=vars(block(css,'.L-cockpit')),get=(sel,p)=>resolve(prop(block(css,sel),p),map);
   for(const [state,fg,bg] of [['dark',get('.L-cockpit .warn-a','color'),get('.L-cockpit .warn','background')],['lit',get('.L-cockpit .warn-a::after','color'),get('.L-cockpit .warn::before','background')]])

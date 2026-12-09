@@ -22,7 +22,8 @@
 .L-atlas .at-plane.cargo path{fill:var(--at-cargo)}
 .L-atlas .at-plane.mil path{fill:var(--at-mil)}
 .L-atlas .at-plane.hero path{fill:var(--at-red)}
-.L-atlas .at-target{fill:rgba(200,55,45,.12);stroke:var(--at-red);stroke-width:2;animation:at-pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.L-atlas .at-target{fill:rgba(200,55,45,.12);stroke:var(--at-red);stroke-width:2;animation:at-pulse 2.4s ease-out 3;transform-box:fill-box;transform-origin:center}
+.L-atlas .at-target.still{animation:none} /* three beats when a plane takes the ring, then still: atlas.mjs RING_BEATS */
 @keyframes at-pulse{0%{opacity:1}70%{opacity:.25}100%{opacity:1}}
 .L-atlas .at-tag{fill:#fff;stroke:rgba(30,42,74,.35);stroke-width:1}
 .L-atlas .at-tag.hero{fill:var(--at-ink);stroke:none}

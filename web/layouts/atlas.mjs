@@ -5,7 +5,7 @@
 // Layout 3, Atlas Dark, is the same code with the DARK palette and atlas-dark.css; layout 1,
 // Atlas Satellite (the default), puts satellite imagery under a light road overlay (atlas-satellite.css).
 import {satTiles,loadTiles,svg,el,setText,fmt,placeName,statusText,quietText,planeIcon,byInterest,makeCanvas,paintMap,toView,placesNear,
-  airfieldsNear,shortField,cityName,compass,number,TrailBook,placeBox,metric,KM,alertRadius,ppmOf,niceDistance,range,overlap,zonePath,windowView,silhouette,photoFor,qrFor,modelPhoto,fitLine,themedQr,fit,snapped,GRID_PAD_MI,shortAuthor,photoAlt,militaryAlts,psCredit,headingAlts} from '../kit.mjs';
+  airfieldsNear,shortField,cityName,compass,number,TrailBook,beatAge,placeBox,metric,KM,alertRadius,ppmOf,niceDistance,range,overlap,zonePath,windowView,silhouette,photoFor,qrFor,modelPhoto,fitLine,themedQr,fit,snapped,GRID_PAD_MI,shortAuthor,photoAlt,militaryAlts,psCredit,headingAlts} from '../kit.mjs';
 import {PROFILE} from '../profile.mjs';
 
 const DETAIL_MAX=15; // the street map is drawn up to this map radius (mapgen DETAIL_MAX_RANGE)
@@ -105,6 +105,9 @@ const BASE=[
 const usPlace=p=>p?.countryCode==='US'||p?.countryCode==='PR';
 const imagery=()=>sat&&(usPlace(ctx?.place?.())||PROFILE.eox);
 let root,demo,ctx,dark=false,sat=false,satToken=0,satKey='',satStop=()=>{},$={},maps={},trails=new TrailBook(360000,4000),staticBoxes=[];
+// The featured plane's ring beats RING_BEATS times when a plane takes it over, then holds still (atlas.css .at-target,
+// .still; kit.mjs beatAge says why). The ring is drawn afresh every tick, so it carries its beat on by animation-delay.
+const RING_BEAT_MS=2400,RING_BEATS=3,ring={key:'',since:0};
 
 function ui(){
   const map=el('div','at-map'),side=el('aside','at-side');
@@ -292,11 +295,15 @@ function render(m){
   const lines=[],marks=[],tags=[],boxes=[{x:h.x-8,y:h.y-8,w:52,h:16}];
   const bounds={x:4,y:4,w:W-8,h:H-34};
   const ranked=byInterest(m);
+  let ringed='';
   for(const a of ranked){
     if(!shows(a))continue;
     const p=toView(VIEW,a.x,a.y),isHero=a===hero,t=trails.get(a.hex);
     if(t.length>1)lines.push(svg('polyline',{class:`at-trail${isHero?' hero':''}`,points:[...t.map(s=>toView(VIEW,s.x,s.y)),p].map(q=>`${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ')}));
-    if(isHero)marks.push(svg('circle',{class:'at-target',cx:p.x,cy:p.y,r:19}));
+    if(isHero){
+      const age=beatAge(ring,ringed=a.hex,now),beating=age<RING_BEAT_MS*RING_BEATS;
+      marks.push(svg('circle',{class:beating?'at-target':'at-target still',cx:p.x,cy:p.y,r:19,style:beating&&age?`animation-delay:${-Math.round(age)}ms`:undefined}));
+    }
     marks.push(planeIcon(a,p,isHero?28:21,`at-plane${isHero?' hero':''}${a.cargo?' cargo':''}${a.military?' mil':''}`));
     if(tags.length>=7*2&&!isHero)continue;
     const text=`${a.flight}  ${fmt.alt(a.altitude_ft)}`,w=text.length*7.1+14,hh=22;
@@ -305,6 +312,7 @@ function render(m){
     tags.push(svg('rect',{class:`at-tag${isHero?' hero':''}`,x:b.x,y:b.y,width:w,height:hh,rx:3}),
       svg('text',{class:`at-tagt${isHero?' hero':''}`,x:b.x+7,y:b.y+15.5},text));
   }
+  if(!ringed)beatAge(ring,'',now);
   // The hero off the drawn map (the map is wider than tall, so a plane inside the map radius
   // can sit past the top or bottom edge): an arrow on the edge points to it, with its tag.
   const hp=hero&&toView(VIEW,hero.x,hero.y);
@@ -399,5 +407,5 @@ export default {
   render,shows,
   refresh(){scaleBar();}, // units: the scale bar; the map itself shows no distance, and the card's come with the model
   refreshZone(){}, // the zone is drawn with the aircraft on every tick
-  unmount(){root=null;satToken++;satStop();picHex='';photo=null;$={};maps={};trails.clear();},
+  unmount(){root=null;satToken++;satStop();picHex='';photo=null;$={};maps={};trails.clear();beatAge(ring,'',0);},
 };

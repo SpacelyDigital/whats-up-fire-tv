@@ -253,6 +253,13 @@ export function fitLine(e){
 // The planes worth labelling first: hero, then those inside the alert ring, then nearest.
 export const byInterest=m=>[...new Set([m.hero,...m.planes.filter(a=>a.inside),...m.planes].filter(Boolean))];
 
+// A pulse that beats a few times when its subject changes, then holds still. An endless CSS pulse repaints its
+// SVG every frame for as long as it shows (the Atlas ring: ~30% of a TCL Google TV core in the app and ~10% in the
+// renderer, against 1.6% and 2.6% for the same ring held still; stepping it still cost 5.4%; measured 2026-12-09).
+// `st` keeps {key,since} between draws. Returns the ms since `key` took over, so an element drawn afresh carries
+// on (a negative animation-delay of that age) instead of starting over; '' (nothing to pulse this draw) starts the next one over.
+export const beatAge=(st,key,now)=>{if(key!==st.key){st.key=key;st.since=now;}return key?Math.max(0,now-st.since):0;};
+
 // Longer trails than the model keeps (it keeps ~90 s): positions per aircraft for
 // `maxAge` ms, at most one sample per `every` ms. Miles east/north of home.
 export class TrailBook{
